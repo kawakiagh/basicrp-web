@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basic RP | Home</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <link rel="stylesheet" href="/style.css">
+
+    <style>
+        /* Subtle entrance animations */
+        .fade-up {
+            animation: fadeUp 0.8s ease-out forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        
+        @keyframes fadeUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Feature Card Hover Effect */
+        .feature-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 40px 30px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-pattern"></div>
+    <div class="glow-blob"></div>
+
+    <nav>
+        <div class="nav-container">
+            <div class="logo-nav">
+                <img src="https://i.ibb.co/C34B79pf/logo.png" alt="Logo" style="height: 35px; width: auto; margin-right: 12px; vertical-align: middle;">
+                Basic RP
+            </div>
+            <div class="links">
+                <a href="/" class="active">Home</a>
+                <a href="/check-status">Check Status</a>
+                <a href="/rules">Rules</a>
+                
+                <% if (typeof user !== 'undefined' && user) { %>
+                    <a href="/apply">My Application</a>
+                    <% if (user.isAdmin) { %>
+                        <a href="/admin" style="color: var(--primary-color); font-weight: bold;">Dashboard</a>
+                    <% } %>
+                    <a href="/logout" class="btn-outline" style="margin-left: 10px;">Logout</a>
+                <% } else { %>
+                    <a href="/auth/discord" class="btn-main" style="padding: 8px 20px; font-size: 0.9rem;">
+                        <i class="ph-fill ph-discord-logo" style="font-size: 1.2rem;"></i> Login
+                    </a>
+                <% } %>
+            </div>
+        </div>
+    </nav>
+
+    <header style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; text-align: center; padding: 120px 20px 60px;">
+        
+        <div class="fade-up" style="background: rgba(0,0,0,0.4); padding: 8px 20px; border-radius: 50px; border: 1px solid rgba(255,255,255,0.05); margin-bottom: 25px; font-size: 0.85rem; color: var(--text-muted); font-weight: 600; letter-spacing: 2px; backdrop-filter: blur(10px);">
+            <span style="color: #10b981;">●</span> SERVER IS ONLINE
+        </div>
+        
+        <h1 class="fade-up delay-1" style="font-size: 5.5rem; font-weight: 800; line-height: 1.1; margin-bottom: 25px; text-transform: uppercase; letter-spacing: -1px;">
+            Welcome to <br> <span class="text-gradient">Basic RP</span>
+        </h1>
+        
+        <p class="fade-up delay-2" style="color: var(--text-muted); font-size: 1.25rem; max-width: 650px; margin-bottom: 40px; line-height: 1.6;">
+            Immerse yourself in the most authentic RedM roleplay experience. Forge your path, build your legacy, and become part of a community where every choice matters.
+        </p>
+        
+        <div class="fade-up delay-3" style="display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; margin-bottom: 60px;">
+            <a href="/apply" class="btn-main" style="padding: 16px 40px; font-size: 1.1rem; border-radius: 14px;">
+                Start Your Story <i class="ph-bold ph-arrow-right"></i>
+            </a>
+            <a href="https://discord.gg/8h3btENm4M" target="_blank" class="btn-outline" style="padding: 16px 40px; font-size: 1.1rem; border-radius: 14px; background: rgba(24, 24, 27, 0.4); backdrop-filter: blur(10px);">
+                <i class="ph-fill ph-discord-logo"></i> Join Discord
+            </a>
+        </div>
+
+        <div class="fade-up delay-3" style="display: flex; justify-content: center; gap: 50px; padding-top: 40px; border-top: 1px solid rgba(255,255,255,0.05); width: 100%; max-width: 700px;">
+            <div style="text-align: center;">
+                <h4 style="font-size: 2.2rem; font-family: 'Outfit', sans-serif; color: #fff; margin: 0;">64+</h4>
+                <p style="color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; margin-top: 5px;">Active Players</p>
+            </div>
+            <div style="text-align: center;">
+                <h4 style="font-size: 2.2rem; font-family: 'Outfit', sans-serif; color: #fff; margin: 0;">24/7</h4>
+                <p style="color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; margin-top: 5px;">Server Uptime</p>
+            </div>
+            <div style="text-align: center;">
+                <h4 style="font-size: 2.2rem; font-family: 'Outfit', sans-serif; color: #fff; margin: 0;">500+</h4>
+                <p style="color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; margin-top: 5px;">Discord Members</p>
+            </div>
+        </div>
+    </header>
+
+    <main style="padding: 100px 20px 120px; background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.3)); border-top: 1px solid rgba(255,255,255,0.02);">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            
+            <div style="text-align: center; margin-bottom: 60px;">
+                <h2 style="font-size: 3rem; font-weight: 800; letter-spacing: -1px; margin-bottom: 15px;">Why Choose <span class="text-gradient">Basic RP?</span></h2>
+                <p style="color: var(--text-muted); font-size: 1.1rem;">A premium framework designed for serious roleplayers.</p>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px;">
+                
+                <div class="feature-card">
+                    <div style="background: rgba(56, 189, 248, 0.1); width: 70px; height: 70px; border-radius: 20px; display: flex; align-items: center; justify-content: center; margin: 0 auto 25px; border: 1px solid rgba(56, 189, 248, 0.2);">
+                        <i class="ph-fill ph-users-three" style="font-size: 2.2rem; color: var(--primary-color);"></i>
+                    </div>
+                    <h3 style="font-size: 1.5rem; margin-bottom: 15px;">Player-Driven Story</h3>
+                    <p style="color: var(--text-muted); line-height: 1.6;">Every decision you make impacts the frontier. Build your reputation as an outlaw, a lawman, or a simple merchant.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div style="background: rgba(56, 189, 248, 0.1); width: 70px; height: 70px; border-radius: 20px; display: flex; align-items: center; justify-content: center; margin: 0 auto 25px; border: 1px solid rgba(56, 189, 248, 0.2);">
+                        <i class="ph-fill ph-coins" style="font-size: 2.2rem; color: var(--primary-color);"></i>
+                    </div>
+                    <h3 style="font-size: 1.5rem; margin-bottom: 15px;">Dynamic Economy</h3>
+                    <p style="color: var(--text-muted); line-height: 1.6;">A fully balanced, realistic economic system where player-owned businesses, crafting, and trading matter.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div style="background: rgba(56, 189, 248, 0.1); width: 70px; height: 70px; border-radius: 20px; display: flex; align-items: center; justify-content: center; margin: 0 auto 25px; border: 1px solid rgba(56, 189, 248, 0.2);">
+                        <i class="ph-fill ph-code" style="font-size: 2.2rem; color: var(--primary-color);"></i>
+                    </div>
+                    <h3 style="font-size: 1.5rem; margin-bottom: 15px;">Custom Framework</h3>
+                    <p style="color: var(--text-muted); line-height: 1.6;">Running on highly optimized, custom-developed RedM scripts to ensure a smooth and lag-free experience.</p>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>

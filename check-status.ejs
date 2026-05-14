@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basic RP | Check Status</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="bg-pattern"></div>
+    <div class="glow-blob"></div>
+
+    <nav>
+        <div class="nav-container">
+            <div class="logo-nav">
+                <img src="https://i.ibb.co/C34B79pf/logo.png" alt="Logo" style="height: 35px; width: auto; margin-right: 12px; vertical-align: middle;">
+                Basic RP
+            </div>
+            <div class="links">
+                <a href="/">Home</a>
+                <a href="/check-status" class="active">Check Status</a>
+                <a href="/rules">Rules</a>
+                
+                <% if (typeof user !== 'undefined' && user) { %>
+                    <a href="/apply">My Application</a>
+                    <% if (user.isAdmin) { %>
+                        <a href="/admin" style="color: var(--primary-color); font-weight: bold;">Dashboard</a>
+                    <% } %>
+                    <a href="/logout" class="btn-outline" style="margin-left: 10px;">Logout</a>
+                <% } else { %>
+                    <a href="/auth/discord" class="btn-main" style="padding: 8px 20px; font-size: 0.9rem;">
+                        <i class="ph-fill ph-discord-logo" style="font-size: 1.2rem;"></i> Login
+                    </a>
+                <% } %>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container" style="margin: 150px auto 60px auto; max-width: 600px; padding: 0 20px;">
+        <div class="section-header">
+            <h2>Application <span class="text-gradient">Status</span></h2>
+            <p style="color: var(--text-muted); margin-top: 10px;">Enter your Discord ID to view the status of your whitelist application.</p>
+        </div>
+
+        <div class="rule-card">
+            <% if (typeof error !== 'undefined') { %>
+                <div style="background: rgba(244, 63, 94, 0.1); border: 1px solid rgba(244, 63, 94, 0.3); padding: 15px; border-radius: 12px; margin-bottom: 25px; color: #f43f5e; text-align: center; font-weight: 600;">
+                    <i class="ph-bold ph-warning-circle" style="vertical-align: middle; font-size: 1.2rem;"></i> <%= error %>
+                </div>
+            <% } %>
+
+            <% if (typeof application !== 'undefined' && application) { %>
+                <div style="background: rgba(56, 189, 248, 0.05); border: 1px solid rgba(56, 189, 248, 0.2); padding: 30px; border-radius: 16px; margin-bottom: 30px; text-align: center;">
+                    <h3 style="margin-bottom: 5px; font-size: 1.5rem;"><%= application.characterName %></h3>
+                    <p style="color: var(--text-muted); margin-bottom: 20px;">Discord: <%= application.username %> (<%= application.discordId %>)</p>
+                    
+                    <div class="status <%= application.status.toLowerCase() %>" style="margin: 0 auto; font-size: 1.1rem; font-weight: 700; padding: 12px 35px; border-radius: 50px; display: inline-block; background: rgba(255,255,255,0.05); border: 1px solid var(--primary-color); color: var(--primary-color);">
+                        <%= application.status %>
+                    </div>
+                    
+                    <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 20px;">Submitted: <%= application.submittedAt %></p>
+                </div>
+            <% } %>
+
+            <form action="/check-status" method="POST">
+                <label class="form-label">Discord ID *</label>
+                <input type="text" name="discordId" placeholder="e.g. 1090055441381343302" required>
+                
+                <button type="submit" class="btn-main" style="width: 100%; justify-content: center; margin-top: 10px;">
+                    Check Status <i class="ph-bold ph-magnifying-glass"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Player Portal | Basic RP</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <link rel="stylesheet" href="/style.css">
+
+    <style>
+        /* Modern Glassmorphism Styling */
+        .glass-panel {
+            background: rgba(15, 15, 18, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 24px;
+            padding: 50px;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        .input-group label {
+            display: block;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .input-group label i {
+            vertical-align: middle;
+            margin-right: 6px;
+            color: var(--primary-color);
+        }
+
+        .custom-input, .custom-select, .custom-textarea {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            padding: 16px 20px;
+            border-radius: 14px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .custom-input:focus, .custom-select:focus, .custom-textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background: rgba(0, 0, 0, 0.6);
+            box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.15);
+        }
+
+        /* Profile & Status View */
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            padding-bottom: 35px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            margin-bottom: 35px;
+        }
+        
+        .discord-avatar {
+            width: 90px;
+            height: 90px;
+            background: rgba(56, 189, 248, 0.15);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid rgba(56, 189, 248, 0.4);
+            font-size: 3rem;
+            color: var(--primary-color);
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 10px 24px;
+            border-radius: 60px;
+            font-weight: 800;
+            font-size: 0.95rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+        .status-pending { background: rgba(250, 204, 21, 0.1); color: #facc15; border: 1px solid rgba(250, 204, 21, 0.3); }
+        .status-accepted { background: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.4); }
+        .status-rejected { background: rgba(244, 63, 94, 0.15); color: #f43f5e; border: 1px solid rgba(244, 63, 94, 0.4); }
+
+        .profile-data-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+        
+        .data-card {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 20px 25px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .data-card label {
+            display: block;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+        .data-card p { margin: 0; font-size: 1.2rem; font-weight: 600; font-family: 'Outfit'; }
+    </style>
+</head>
+<body>
+    <div class="bg-pattern"></div>
+    <div class="glow-blob"></div>
+
+    <nav>
+        <div class="nav-container">
+            <div class="logo-nav">
+                <img src="https://i.ibb.co/C34B79pf/logo.png" alt="Logo" style="height: 38px; width: auto; margin-right: 12px; vertical-align: middle;">
+                Basic RP
+            </div>
+            <div class="links">
+                <a href="/">Home</a>
+                <a href="/apply" class="active">Application Portal</a>
+                <a href="/logout" class="btn-outline">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container" style="max-width: 950px; margin: 150px auto 100px; padding: 0 20px;">
+        
+        <% if (application) { %>
+            <div class="section-header" style="text-align: center; margin-bottom: 50px;">
+                <h2 style="font-size: 3.5rem; letter-spacing: -1.5px;">Player <span class="text-gradient">Dossier</span></h2>
+                <p style="color: var(--text-muted); font-size: 1.1rem;">Official citizenship documentation and application status.</p>
+            </div>
+
+            <div class="glass-panel">
+                <div class="profile-header">
+                    <div class="discord-avatar">
+                        <i class="ph-fill ph-user-circle"></i>
+                    </div>
+                    <div style="flex: 1;">
+                        <h3 style="font-size: 2rem; margin-bottom: 5px; font-family: 'Outfit';"><%= user.username %></h3>
+                        <p style="color: var(--text-muted); font-size: 1rem;">Discord Identifier: <span style="color: #fff; opacity: 0.8;"><%= user.id %></span></p>
+                    </div>
+                    <div style="text-align: right;">
+                        <div style="margin-bottom: 10px; color: var(--text-muted); font-size: 0.75rem; text-transform: uppercase; font-weight: 800; letter-spacing: 2px;">Registry Status</div>
+                        <div class="status-badge <%= application.status === 'Accepted' ? 'status-accepted' : (application.status === 'Rejected' ? 'status-rejected' : 'status-pending') %>">
+                            <% if(application.status === 'Accepted') { %> <i class="ph-bold ph-check-square" style="vertical-align: middle;"></i> <% } %>
+                            <% if(application.status === 'Pending') { %> <i class="ph-bold ph-hourglass-high" style="vertical-align: middle;"></i> <% } %>
+                            <% if(application.status === 'Rejected') { %> <i class="ph-bold ph-warning-octagon" style="vertical-align: middle;"></i> <% } %>
+                            <%= application.status %>
+                        </div>
+                    </div>
+                </div>
+
+                <% if (user.cooldownUntil && new Date(user.cooldownUntil) > new Date()) { %>
+                    <div style="margin-bottom: 35px; background: rgba(244, 63, 94, 0.08); border: 1px solid rgba(244, 63, 94, 0.3); padding: 30px; border-radius: 18px; text-align: center;">
+                        <i class="ph-fill ph-clock-countdown" style="font-size: 2.5rem; color: #f43f5e; margin-bottom: 10px;"></i>
+                        <h4 style="color: #f43f5e; margin-bottom: 8px; font-size: 1.2rem;">RE-ENTRY COOLDOWN ACTIVE</h4>
+                        <p style="color: #d4d4d8; font-size: 0.95rem; max-width: 500px; margin: 0 auto 15px;">You may resubmit your dossier once the cooldown period expires. Use this time to refine your character's story.</p>
+                        <div style="font-family: 'Outfit'; font-size: 1.4rem; color: #fff; font-weight: 800;">
+                            Resubmit Available: <%= new Date(user.cooldownUntil).toLocaleString() %>
+                        </div>
+                    </div>
+                <% } %>
+
+                <% if (application.status === 'Rejected' && application.denial_reason) { %>
+                    <div style="margin-bottom: 35px; background: rgba(0, 0, 0, 0.25); border: 1px solid rgba(255, 255, 255, 0.05); padding: 30px; border-radius: 18px;">
+                        <h4 style="color: #f43f5e; margin-bottom: 12px; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 1px;"><i class="ph-bold ph-chat-text"></i> Staff Feedback:</h4>
+                        <p style="color: #fff; line-height: 1.8; font-size: 1.05rem; margin: 0; background: rgba(244, 63, 94, 0.05); padding: 20px; border-radius: 12px; border: 1px solid rgba(244, 63, 94, 0.1);"><%= application.denial_reason %></p>
+                    </div>
+                <% } %>
+
+                <h4 style="color: var(--primary-color); margin-bottom: 25px; font-size: 1.4rem; font-family: 'Outfit'; border-left: 4px solid var(--primary-color); padding-left: 15px;">Primary Identification</h4>
+                
+                <div class="profile-data-grid" style="margin-bottom: 40px;">
+                    <div class="data-card">
+                        <label>Registry Name</label>
+                        <p><%= application.character_name || application.characterName %></p>
+                    </div>
+                    <div class="data-card">
+                        <label>Citizen Age</label>
+                        <p><%= application.age %> Years</p>
+                    </div>
+                    <div class="data-card">
+                        <label>Active Timezone</label>
+                        <p><%= application.timezone %></p>
+                    </div>
+                    <div class="data-card">
+                        <label>Comms Status</label>
+                        <p><%= application.microphone === 'Yes' ? 'Functional Mic' : 'No Comms' %></p>
+                    </div>
+                </div>
+
+                <h4 style="color: var(--primary-color); margin-bottom: 15px; font-size: 1.4rem; font-family: 'Outfit'; border-left: 4px solid var(--primary-color); padding-left: 15px;">Historical Backstory</h4>
+                <div style="background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.05); padding: 30px; border-radius: 18px; color: #d4d4d8; line-height: 2; white-space: pre-wrap; font-size: 1rem;"><%= application.background %></div>
+            </div>
+
+        <% } else { %>
+
+            <div class="section-header" style="text-align: center; margin-bottom: 50px;">
+                <h2 style="font-size: 3.5rem; letter-spacing: -1.5px;">Server <span class="text-gradient">Application</span></h2>
+                <p style="color: var(--text-muted); font-size: 1.1rem;">Submit your credentials to join our established community.</p>
+            </div>
+
+            <div class="glass-panel">
+                <% if (user.cooldownUntil && new Date(user.cooldownUntil) > new Date()) { %>
+                    <div style="text-align: center; padding: 40px 0;">
+                        <i class="ph-fill ph-lock-key" style="font-size: 4rem; color: #f43f5e; margin-bottom: 20px;"></i>
+                        <h3 style="font-size: 2rem; color: #fff; margin-bottom: 15px;">Submission Access Locked</h3>
+                        <p style="color: var(--text-muted); margin-bottom: 25px;">You are currently under a re-submission cooldown. Please check your profile for details on when you can re-apply.</p>
+                        <a href="/apply" class="btn-outline" style="padding: 12px 30px;">Refresh My Profile</a>
+                    </div>
+                <% } else { %>
+                    <form action="/apply" method="POST">
+                        
+                        <div class="form-grid">
+                            <div class="input-group">
+                                <label><i class="ph-fill ph-user-focus"></i> Character Name *</label>
+                                <input type="text" name="characterName" required class="custom-input" placeholder="Enter Full Roleplay Name">
+                            </div>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                                <div class="input-group">
+                                    <label><i class="ph-fill ph-calendar-plus"></i> Real Age *</label>
+                                    <input type="number" name="age" required class="custom-input" placeholder="Your Age">
+                                </div>
+                                <div class="input-group">
+                                    <label><i class="ph-fill ph-globe-stand"></i> Timezone *</label>
+                                    <input type="text" name="timezone" required class="custom-input" placeholder="e.g. GMT+2">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="input-group" style="margin-bottom: 30px;">
+                            <label><i class="ph-fill ph-headset"></i> Working Microphone? *</label>
+                            <select name="microphone" required class="custom-select">
+                                <option value="" disabled selected>Select hardware status...</option>
+                                <option value="Yes">Yes, High-Quality Comms</option>
+                                <option value="No">No, Currently Unavailable</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group" style="margin-bottom: 30px;">
+                            <label><i class="ph-fill ph-warning-diamond"></i> In your own words, what is Fail RP? *</label>
+                            <textarea name="failRpDefinition" rows="4" required class="custom-textarea" placeholder="Explain the concept and provide a brief example of a scenario..."></textarea>
+                        </div>
+
+                        <div class="input-group" style="margin-bottom: 30px;">
+                            <label><i class="ph-fill ph-crosshair-simple"></i> What are your goals in the server? *</label>
+                            <textarea name="goals" rows="4" required class="custom-textarea" placeholder="Describe what kind of character arc you plan to pursue (Business, Crime, Service, etc.)..."></textarea>
+                        </div>
+
+                        <div class="input-group" style="margin-bottom: 45px;">
+                            <label><i class="ph-fill ph-notebook"></i> Character Backstory *</label>
+                            <textarea name="background" rows="10" required class="custom-textarea" placeholder="Tell us about where your character came from, their motivations, and what brings them to the frontier... (Minimum 100 words)"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-main" style="width: 100%; justify-content: center; font-size: 1.25rem; padding: 22px; border-radius: 16px; border: none; cursor: pointer; font-weight: 800; text-transform: uppercase; letter-spacing: 1px;">
+                            Transmit Application <i class="ph-bold ph-paper-plane-tilt" style="margin-left: 10px;"></i>
+                        </button>
+                    </form>
+                <% } %>
+            </div>
+        <% } %>
+
+    </div>
+</body>
+</html>

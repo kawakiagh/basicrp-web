@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basic RP | Server Rules</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="bg-pattern"></div>
+    <div class="glow-blob"></div>
+
+    <nav>
+        <div class="nav-container">
+            <div class="logo-nav">
+                <img src="https://i.ibb.co/C34B79pf/logo.png" alt="Logo" style="height: 35px; width: auto; margin-right: 12px; vertical-align: middle;">
+                Basic RP
+            </div>
+            <div class="links">
+                <a href="/">Home</a>
+                <a href="/check-status">Check Status</a>
+                <a href="/rules" class="active">Rules</a> <% if (typeof user !== 'undefined' && user) { %>
+                    <a href="/apply">My Application</a>
+                    <% if (user.isAdmin) { %>
+                        <a href="/admin" style="color: var(--primary-color); font-weight: bold;">Dashboard</a>
+                    <% } %>
+                    <a href="/logout" class="btn-outline" style="margin-left: 10px;">Logout</a>
+                <% } else { %>
+                    <a href="/auth/discord" class="btn-main" style="padding: 8px 20px; font-size: 0.9rem;">
+                        <i class="ph-fill ph-discord-logo" style="font-size: 1.2rem;"></i> Login
+                    </a>
+                <% } %>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container" style="max-width: 1200px; margin: 0 auto; padding: 140px 20px 80px;">
+        <div class="section-header">
+            <h2 style="font-size: 3rem;">Server <span class="text-gradient">Rules</span></h2>
+            <p style="color: var(--text-muted); font-size: 1.1rem;">Please read all rules carefully before joining the server.</p>
+        </div>
+
+        <div class="rules-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 25px;">
+            
+            <div class="rule-card">
+                <div style="background: rgba(56, 189, 248, 0.1); width: 60px; height: 60px; border-radius: 16px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; border: 1px solid rgba(56, 189, 248, 0.2);">
+                    <i class="ph-fill ph-crosshair" style="font-size: 2rem; color: var(--primary-color);"></i>
+                </div>
+                <h3 style="font-size: 1.4rem; margin-bottom: 12px;">1. RDM & VDM</h3>
+                <p style="color: var(--text-muted); line-height: 1.6;">Random Deathmatch and Vehicle Deathmatch are strictly prohibited. You must have a valid RP reason to harm another player.</p>
+            </div>
+
+            <div class="rule-card">
+                <div style="background: rgba(56, 189, 248, 0.1); width: 60px; height: 60px; border-radius: 16px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; border: 1px solid rgba(56, 189, 248, 0.2);">
+                    <i class="ph-fill ph-microphone-stage" style="font-size: 2rem; color: var(--primary-color);"></i>
+                </div>
+                <h3 style="font-size: 1.4rem; margin-bottom: 12px;">2. Microphone Required</h3>
+                <p style="color: var(--text-muted); line-height: 1.6;">A working, clear microphone is mandatory. Roleplay relies on communication; text-only RP is not permitted.</p>
+            </div>
+
+            <div class="rule-card">
+                <div style="background: rgba(56, 189, 248, 0.1); width: 60px; height: 60px; border-radius: 16px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; border: 1px solid rgba(56, 189, 248, 0.2);">
+                    <i class="ph-fill ph-brain" style="font-size: 2rem; color: var(--primary-color);"></i>
+                </div>
+                <h3 style="font-size: 1.4rem; margin-bottom: 12px;">3. Metagaming</h3>
+                <p style="color: var(--text-muted); line-height: 1.6;">Using out-of-character (OOC) information for in-character (IC) gain is strictly forbidden (e.g., stream sniping).</p>
+            </div>
+
+            <div class="rule-card">
+                <div style="background: rgba(56, 189, 248, 0.1); width: 60px; height: 60px; border-radius: 16px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; border: 1px solid rgba(56, 189, 248, 0.2);">
+                    <i class="ph-fill ph-lightning" style="font-size: 2rem; color: var(--primary-color);"></i>
+                </div>
+                <h3 style="font-size: 1.4rem; margin-bottom: 12px;">4. Powergaming</h3>
+                <p style="color: var(--text-muted); line-height: 1.6;">Forcing roleplay on others without giving them a fair chance to react, or roleplaying unrealistic abilities.</p>
+            </div>
+
+            <div class="rule-card">
+                <div style="background: rgba(56, 189, 248, 0.1); width: 60px; height: 60px; border-radius: 16px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; border: 1px solid rgba(56, 189, 248, 0.2);">
+                    <i class="ph-fill ph-mask-happy" style="font-size: 2rem; color: var(--primary-color);"></i>
+                </div>
+                <h3 style="font-size: 1.4rem; margin-bottom: 12px;">5. Stay in Character</h3>
+                <p style="color: var(--text-muted); line-height: 1.6;">You must remain in character at all times. If there is an issue, handle it through the Discord ticket system.</p>
+            </div>
+
+            <div class="rule-card">
+                <div style="background: rgba(56, 189, 248, 0.1); width: 60px; height: 60px; border-radius: 16px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; border: 1px solid rgba(56, 189, 248, 0.2);">
+                    <i class="ph-fill ph-heart-break" style="font-size: 2rem; color: var(--primary-color);"></i>
+                </div>
+                <h3 style="font-size: 1.4rem; margin-bottom: 12px;">6. Value of Life (NVL)</h3>
+                <p style="color: var(--text-muted); line-height: 1.6;">You must realistically value your character's life. If someone has a gun to your head, you must comply.</p>
+            </div>
+
+            <div class="rule-card">
+                <div style="background: rgba(56, 189, 248, 0.1); width: 60px; height: 60px; border-radius: 16px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; border: 1px solid rgba(56, 189, 248, 0.2);">
+                    <i class="ph-fill ph-bug" style="font-size: 2rem; color: var(--primary-color);"></i>
+                </div>
+                <h3 style="font-size: 1.4rem; margin-bottom: 12px;">7. Exploit/Bug Abuse</h3>
+                <p style="color: var(--text-muted); line-height: 1.6;">Using game bugs, duplicate glitches, or exploits to gain an unfair advantage will result in a permanent ban.</p>
+            </div>
+
+            <div class="rule-card">
+                <div style="background: rgba(56, 189, 248, 0.1); width: 60px; height: 60px; border-radius: 16px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; border: 1px solid rgba(56, 189, 248, 0.2);">
+                    <i class="ph-fill ph-plug" style="font-size: 2rem; color: var(--primary-color);"></i>
+                </div>
+                <h3 style="font-size: 1.4rem; margin-bottom: 12px;">8. Combat Logging</h3>
+                <p style="color: var(--text-muted); line-height: 1.6;">Disconnecting from the server to avoid a roleplay scenario, police chase, or robbery is strictly prohibited.</p>
+            </div>
+
+            <div class="rule-card">
+                <div style="background: rgba(56, 189, 248, 0.1); width: 60px; height: 60px; border-radius: 16px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; border: 1px solid rgba(56, 189, 248, 0.2);">
+                    <i class="ph-fill ph-arrows-counter-clockwise" style="font-size: 2rem; color: var(--primary-color);"></i>
+                </div>
+                <h3 style="font-size: 1.4rem; margin-bottom: 12px;">9. New Life Rule (NLR)</h3>
+                <p style="color: var(--text-muted); line-height: 1.6;">If you respawn at the hospital, your character forgets the events leading to death. Don't return to the scene for 15 mins.</p>
+            </div>
+
+            <div class="rule-card">
+                <div style="background: rgba(56, 189, 248, 0.1); width: 60px; height: 60px; border-radius: 16px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; border: 1px solid rgba(56, 189, 248, 0.2);">
+                    <i class="ph-fill ph-prohibit" style="font-size: 2rem; color: var(--primary-color);"></i>
+                </div>
+                <h3 style="font-size: 1.4rem; margin-bottom: 12px;">10. Fail RP</h3>
+                <p style="color: var(--text-muted); line-height: 1.6;">Unrealistic driving (sports cars off-road) or performing impossible stunts falls under Fail RP and is not permitted.</p>
+            </div>
+
+            <div class="rule-card">
+                <div style="background: rgba(56, 189, 248, 0.1); width: 60px; height: 60px; border-radius: 16px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; border: 1px solid rgba(56, 189, 248, 0.2);">
+                    <i class="ph-fill ph-shield-checkered" style="font-size: 2rem; color: var(--primary-color);"></i>
+                </div>
+                <h3 style="font-size: 1.4rem; margin-bottom: 12px;">11. Safe Zones</h3>
+                <p style="color: var(--text-muted); line-height: 1.6;">Hospitals and Police Stations are Safe Zones. Criminal activity or trolling in these areas is strictly prohibited.</p>
+            </div>
+
+            <div class="rule-card">
+                <div style="background: rgba(56, 189, 248, 0.1); width: 60px; height: 60px; border-radius: 16px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; border: 1px solid rgba(56, 189, 248, 0.2);">
+                    <i class="ph-fill ph-money" style="font-size: 2rem; color: var(--primary-color);"></i>
+                </div>
+                <h3 style="font-size: 1.4rem; margin-bottom: 12px;">12. Robbery Rules</h3>
+                <p style="color: var(--text-muted); line-height: 1.6;">Robberies must be conducted with proper RP. You cannot force a player to empty their entire bank account or sell assets.</p>
+            </div>
+
+        </div>
+    </main>
+</body>
+</html>

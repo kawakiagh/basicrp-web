@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Basic RP</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <link rel="stylesheet" href="/style.css">
+
+    <style>
+        /* Admin Dashboard Layout */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+
+        /* Premium Stats Row */
+        .stats-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        .stat-card {
+            flex: 1;
+            min-width: 200px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Detailed Application Dossier Cards */
+        .app-card {
+            background: rgba(15, 15, 18, 0.6);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 25px;
+            backdrop-filter: blur(10px);
+        }
+        .app-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+        .app-meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+            background: rgba(255, 255, 255, 0.02);
+            padding: 20px;
+            border-radius: 12px;
+        }
+        .meta-item { font-size: 0.95rem; }
+        .meta-label { color: var(--text-muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 5px; font-weight: 700; }
+        
+        .app-text-section { margin-bottom: 25px; }
+        .app-text-section h4 { color: var(--primary-color); margin-bottom: 10px; font-size: 1.1rem; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+        .app-text-section p { color: #d4d4d8; font-size: 1rem; line-height: 1.7; background: rgba(0,0,0,0.25); padding: 20px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.03); white-space: pre-wrap; }
+
+        /* Advanced Logs Section */
+        .logs-container {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 30px;
+        }
+        .log-controls {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .log-controls input, .log-controls select {
+            flex: 1;
+            padding: 12px 18px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: white;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.9rem;
+        }
+        .logs-window {
+            height: 450px;
+            overflow-y: auto;
+            padding-right: 15px;
+            border: 1px solid rgba(255,255,255,0.03);
+            border-radius: 10px;
+            background: rgba(0,0,0,0.2);
+        }
+        .log-entry {
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            padding: 12px;
+            border-bottom: 1px solid rgba(255,255,255,0.02);
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+        }
+        .log-time { color: var(--text-muted); min-width: 170px; }
+        .log-type { padding: 3px 10px; border-radius: 5px; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; }
+        .type-app { background: rgba(56, 189, 248, 0.1); color: #38bdf8; }
+        .type-admin { background: rgba(16, 185, 129, 0.1); color: #10b981; }
+
+        /* Admin Action Inputs */
+        .admin-action-box {
+            margin-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding-top: 25px;
+        }
+        .action-input { 
+            width: 100%; 
+            padding: 14px; 
+            margin-bottom: 15px; 
+            background: rgba(0,0,0,0.4); 
+            border: 1px solid rgba(255,255,255,0.1); 
+            color: white; 
+            border-radius: 10px; 
+            font-family: inherit;
+        }
+        .action-input:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-pattern"></div>
+    <div class="glow-blob"></div>
+
+    <nav>
+        <div class="nav-container">
+            <div class="logo-nav">
+                <i class="ph-fill ph-shield-check" style="color: var(--primary-color); font-size: 1.5rem; margin-right: 10px; vertical-align: middle;"></i>
+                Staff Command Center
+            </div>
+            <div class="links">
+                <a href="/">Portal Home</a>
+                <a href="/logout" class="btn-outline">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container" style="padding: 140px 20px 80px; max-width: 1400px; margin: 0 auto;">
+        
+        <div class="stats-row">
+            <div class="stat-card">
+                <div style="background: rgba(56, 189, 248, 0.1); padding: 18px; border-radius: 14px;"><i class="ph-fill ph-files" style="font-size: 2.2rem; color: #38bdf8;"></i></div>
+                <div>
+                    <h2 style="font-size: 2.5rem; margin: 0; font-family: 'Outfit';"><%= applications.filter(a => a.status === 'Pending').length %></h2>
+                    <p style="color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Pending Applications</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div style="background: rgba(16, 185, 129, 0.1); padding: 18px; border-radius: 14px;"><i class="ph-fill ph-check-circle" style="font-size: 2.2rem; color: #10b981;"></i></div>
+                <div>
+                    <h2 style="font-size: 2.5rem; margin: 0; font-family: 'Outfit';"><%= applications.filter(a => a.status === 'Accepted').length %></h2>
+                    <p style="color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Accepted Citizens</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div style="background: rgba(161, 161, 170, 0.1); padding: 18px; border-radius: 14px;"><i class="ph-fill ph-users-three" style="font-size: 2.2rem; color: #a1a1aa;"></i></div>
+                <div>
+                    <h2 style="font-size: 2.5rem; margin: 0; font-family: 'Outfit';"><%= adminList.length %></h2>
+                    <p style="color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Active Staff</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-grid">
+            
+            <div class="section-box">
+                <div class="section-header" style="text-align: left; margin-bottom: 30px;">
+                    <h2 style="font-size: 2.2rem;"><i class="ph-bold ph-tray" style="vertical-align: middle; margin-right: 10px;"></i> Review <span class="text-gradient">Queue</span></h2>
+                </div>
+
+                <% const pendingApps = applications.filter(a => a.status === 'Pending'); %>
+                
+                <% if (pendingApps.length === 0) { %>
+                    <div style="text-align: center; padding: 80px; background: rgba(255,255,255,0.01); border-radius: 20px; border: 1px dashed rgba(255,255,255,0.08);">
+                        <i class="ph-fill ph-seal-check" style="font-size: 4rem; color: var(--text-muted); opacity: 0.3; margin-bottom: 15px;"></i>
+                        <p style="color: var(--text-muted); font-size: 1.2rem;">Application queue is currently empty.</p>
+                    </div>
+                <% } else { %>
+                    <% pendingApps.forEach(app => { %>
+                        <div class="app-card">
+                            <div class="app-header">
+                                <div>
+                                    <h3 style="font-size: 2rem; margin-bottom: 5px; font-family: 'Outfit'; letter-spacing: -0.5px;"><%= app.character_name || app.characterName %></h3>
+                                    <p style="color: var(--text-muted); font-size: 1rem;">Discord: <span style="color: #fff; font-weight: 600;"><%= app.username %></span> <span style="font-size: 0.8rem; opacity: 0.5;">(<%= app.discord_id %>)</span></p>
+                                </div>
+                                <div style="text-align: right;">
+                                    <span style="background: rgba(250, 204, 21, 0.1); color: #facc15; padding: 6px 16px; border-radius: 50px; font-size: 0.8rem; font-weight: 800; border: 1px solid rgba(250, 204, 21, 0.3); text-transform: uppercase; letter-spacing: 1px;">Status: Pending</span>
+                                    <p style="color: var(--text-muted); font-size: 0.8rem; margin-top: 12px;"><i class="ph ph-clock"></i> <%= new Date(app.submitted_at).toLocaleString() %></p>
+                                </div>
+                            </div>
+
+                            <div class="app-meta-grid">
+                                <div class="meta-item"><span class="meta-label">Player Age</span> <%= app.age %></div>
+                                <div class="meta-item"><span class="meta-label">Preferred Timezone</span> <%= app.timezone %></div>
+                                <div class="meta-item"><span class="meta-label">Microphone</span> <%= app.microphone %></div>
+                            </div>
+
+                            <div class="app-text-section">
+                                <h4><i class="ph-fill ph-warning-diamond"></i> Understanding of Fail RP</h4>
+                                <p><%= app.fail_rp_definition %></p>
+                            </div>
+
+                            <div class="app-text-section">
+                                <h4><i class="ph-fill ph-target"></i> Short & Long Term Goals</h4>
+                                <p><%= app.goals || 'No goals specified.' %></p>
+                            </div>
+
+                            <div class="app-text-section">
+                                <h4><i class="ph-fill ph-scroll"></i> Character Backstory</h4>
+                                <p><%= app.background %></p>
+                            </div>
+
+                            <form action="/admin/action" method="POST" class="admin-action-box">
+                                <input type="hidden" name="appId" value="<%= app.id %>">
+                                
+                                <div style="display: grid; grid-template-columns: 1fr 200px; gap: 15px; margin-bottom: 15px;">
+                                    <div>
+                                        <label class="meta-label">Internal Comment / Rejection Reason</label>
+                                        <input type="text" name="reason" placeholder="Explain the decision (Only visible to user if rejected)..." class="action-input">
+                                    </div>
+                                    <div>
+                                        <label class="meta-label">Re-Apply Cooldown</label>
+                                        <select name="cooldownDays" class="action-input">
+                                            <option value="0">No Cooldown</option>
+                                            <option value="3">3 Days</option>
+                                            <option value="7" selected>7 Days</option>
+                                            <option value="14">14 Days</option>
+                                            <option value="30">30 Days</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div style="display: flex; gap: 15px;">
+                                    <button type="submit" name="action" value="accept" class="btn-main" style="background: #10b981; flex: 2; justify-content: center; font-size: 1.1rem; border: none; cursor: pointer;">
+                                        <i class="ph-bold ph-check-circle"></i> Approve & Whitelist
+                                    </button>
+                                    <button type="submit" name="action" value="reject" class="btn-outline" style="border-color: #f43f5e; color: #f43f5e; flex: 1; justify-content: center; font-size: 1.1rem; border: 1px solid #f43f5e; cursor: pointer;">
+                                        <i class="ph-bold ph-x-circle"></i> Reject Application
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    <% }) %>
+                <% } %>
+            </div>
+
+            <div class="logs-container">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+                    <h3 style="font-size: 1.4rem; margin: 0;"><i class="ph-bold ph-terminal-window" style="color: var(--primary-color);"></i> Live Audit Logs</h3>
+                </div>
+                
+                <div class="log-controls">
+                    <input type="text" id="logSearch" placeholder="Search logs by keyword..." onkeyup="filterLogs()">
+                    <select id="logFilter" onchange="filterLogs()">
+                        <option value="all">Display All Activities</option>
+                        <option value="Application Submitted">User Submissions</option>
+                        <option value="Admin Action">Staff Decisions</option>
+                        <option value="Permission Change">Permission Changes</option>
+                    </select>
+                </div>
+
+                <div class="logs-window" id="logWindow">
+                    <% if (typeof applicationLogs !== 'undefined' && applicationLogs.length > 0) { %>
+                        <% applicationLogs.forEach(log => { %>
+                            <div class="log-entry" data-type="<%= log.type %>">
+                                <div class="log-time">[<%= log.timestamp %>]</div>
+                                <div class="log-type <%= log.type.includes('Admin') ? 'type-admin' : (log.type.includes('Permission') ? 'type-admin' : 'type-app') %>"><%= log.type %></div>
+                                <div class="log-details"><%= log.details %></div>
+                            </div>
+                        <% }) %>
+                    <% } else { %>
+                        <div style="text-align: center; color: var(--text-muted); padding: 50px; font-family: 'Outfit';">
+                            <i class="ph ph-mask-sad" style="font-size: 2rem; margin-bottom: 10px; display: block;"></i>
+                            No activity logs recorded.
+                        </div>
+                    <% } %>
+                </div>
+            </div>
+
+            <div class="rule-card" style="border: 1px solid rgba(244, 63, 94, 0.3); background: rgba(244, 63, 94, 0.03); padding: 30px; border-radius: 20px;">
+                <h3 style="color: #f43f5e; margin-bottom: 15px; font-size: 1.3rem;"><i class="ph-bold ph-shield-warning"></i> Master Permission Management</h3>
+                <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 25px;">Provide a Discord ID to add or remove staff privileges. High-level administrative action.</p>
+                <form action="/admin/manage-permissions" method="POST" style="display: flex; gap: 15px; flex-wrap: wrap;">
+                    <input type="text" name="discordId" placeholder="Insert Discord Snowflake ID..." required style="flex: 2; min-width: 250px; padding: 14px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); color: white; border-radius: 12px; font-family: inherit;">
+                    <select name="action" style="flex: 1; min-width: 150px; padding: 14px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); color: white; border-radius: 12px; font-family: inherit;">
+                        <option value="add">Grant Admin Access</option>
+                        <option value="remove">Revoke Admin Access</option>
+                    </select>
+                    <button type="submit" class="btn-main" style="padding: 14px 30px; border: none; cursor: pointer; border-radius: 12px; font-weight: 700;">Execute Command</button>
+                </form>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        function filterLogs() {
+            const searchQuery = document.getElementById('logSearch').value.toLowerCase();
+            const filterType = document.getElementById('logFilter').value;
+            const logEntries = document.querySelectorAll('.log-entry');
+
+            logEntries.forEach(entry => {
+                const text = entry.innerText.toLowerCase();
+                const type = entry.getAttribute('data-type');
+                
+                const matchesSearch = text.includes(searchQuery);
+                const matchesType = filterType === 'all' || type === filterType;
+
+                if (matchesSearch && matchesType) {
+                    entry.style.display = 'flex';
+                } else {
+                    entry.style.display = 'none';
+                }
+            });
+        }
+        
+        // Auto-scroll logs to bottom on load
+        const logWindow = document.getElementById('logWindow');
+        logWindow.scrollTop = logWindow.scrollHeight;
+    </script>
+</body>
+</html>
